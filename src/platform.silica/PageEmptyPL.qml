@@ -25,6 +25,7 @@ Page {
 
     default property alias content: itemCont.data
     readonly property bool empty: true
+    property Component     pageMenu
     property string        title
 
     signal pageStatusActivating
@@ -34,6 +35,21 @@ Page {
     Item {
         id: itemCont
         anchors.fill: page
+    }
+
+    // A pull down menu works only inside a Silica flickable and stays with the flickable it is created in,
+    // so every flickable gets its own menu
+    Component.onCompleted: {
+        if (!pageMenu) return;
+        for (var i = 0; i < itemCont.children.length; i++) {
+            var child = itemCont.children[i];
+            if ("pullDownMenu" in child) addPageMenu(child);
+        }
+    }
+
+    function addPageMenu(flickable) {
+        var menu = pageMenu.createObject(flickable);
+        menu.width = Qt.binding(function() { return flickable.width; });
     }
 
     onStatusChanged: {

@@ -40,15 +40,18 @@ Page {
     signal pageStatusActive
     signal pageStatusInactive
 
-    ScrollView {
-        id: flickable        
+    // ScrollView does not flick with a mouse
+    Flickable {
+        id: flickable
         anchors.bottomMargin: styler.themePaddingLarge
         anchors.fill: parent
         anchors.topMargin: styler.themePaddingLarge
         contentHeight: itemCont.height
         contentWidth: page.width
-        ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-        ScrollBar.vertical.policy: ScrollBar.AsNeeded
+        // AsNeeded shows the bar only during a movement, so nothing tells that the page is longer
+        ScrollBar.vertical: ScrollBar {
+            policy: flickable.contentHeight > flickable.height ? ScrollBar.AlwaysOn : ScrollBar.AsNeeded
+        }
 
         Item {
             id: itemCont

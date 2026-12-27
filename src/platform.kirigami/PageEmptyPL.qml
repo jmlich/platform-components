@@ -24,7 +24,7 @@ import org.kde.kirigami 2.7 as Kirigami
 Kirigami.Page {
     id: page
     bottomPadding: 0
-    globalToolBarStyle: Kirigami.ApplicationHeaderStyle.None
+    globalToolBarStyle: title ? Kirigami.ApplicationHeaderStyle.ToolBar : Kirigami.ApplicationHeaderStyle.None
     leftPadding: 0
     rightPadding: 0
     topPadding: 0
@@ -35,10 +35,13 @@ Kirigami.Page {
     default property alias content: itemCont.data
     readonly property bool empty: true
     property bool          currentPage: app.pages.currentItem === page
+    property var           pageMenu
 
     signal pageStatusActivating
     signal pageStatusActive
     signal pageStatusInactive
+
+    actions: page.pageMenu ? page.pageMenu.items : []
 
     Item {
         id: itemCont
