@@ -67,6 +67,7 @@ DialogPL {
 
     Component.onCompleted: {
         // any value reloads the pictures folder
-        page.fileModel.searchPath = "reload"
+        if (page.fileModel)
+            page.fileModel.searchPath = "reload"
     }
 }

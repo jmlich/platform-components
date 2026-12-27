@@ -73,6 +73,12 @@ Item {
         wrapMode: Text.WordWrap
     }
 
+    // the app sets currentIndex also later, e.g. from its settings
+    onCurrentIndexChanged: {
+        if (val.initialized && val.currentIndex !== currentIndex)
+            val.currentIndex = currentIndex;
+    }
+
     function activate() {
         // pass
     }

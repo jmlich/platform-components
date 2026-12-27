@@ -31,7 +31,8 @@ Item {
     property alias stepSize: val.stepSize
     property alias value: val.value
     property real  valueText
-    property int   valueTextDecimalPlaces: stepSize > 1 ? 0 : Math.round( Math.log(1.0 / stepSize) / Math.LN10 )
+    property int   valueTextDecimalPlaces: stepSize > 1 || stepSize <= 0 ? 0 :
+        Math.round( Math.log(1.0 / stepSize) / Math.LN10 )
 
     Label {
         id: lab

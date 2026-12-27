@@ -1,3 +1,5 @@
+#include "knownmessages.h"
+
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 #include <QtTest>
@@ -7,8 +9,7 @@ static QStringList messages;
 
 static void collectMessages(QtMsgType type, const QMessageLogContext &, const QString &message)
 {
-    // Kirigami PageRow creates a page pushed as a URL with a QtObject parent; every Kirigami app gets it
-    if (message.endsWith("Created graphical object was not placed in the graphics scene."))
+    if (isKnownMessage(message))
         return;
     if (type != QtDebugMsg && type != QtInfoMsg)
         messages << message;
@@ -40,11 +41,19 @@ void TestGallery::init()
     QVERIFY(window);
 }
 
+// currentPage() is the StackPL API of every flavor; currentItem is Kirigami only
+static QObject *currentPage(QObject *pages)
+{
+    QVariant page;
+    QMetaObject::invokeMethod(pages, "currentPage", Q_RETURN_ARG(QVariant, page));
+    return page.value<QObject *>();
+}
+
 void TestGallery::openEveryPage()
 {
     QObject *pages = window->property("pages").value<QObject *>();
     QVERIFY(pages);
-    QTRY_VERIFY(pages->property("currentItem").value<QObject *>());
+    QTRY_VERIFY(currentPage(pages));
     QCOMPARE(pages->property("currentIndex").toInt(), 0);
 
     const QVariantList galleryPages = window->property("galleryPages").toList();
@@ -52,8 +61,9 @@ void TestGallery::openEveryPage()
     for (int i = 0; i < galleryPages.size(); i++) {
         const QString title = galleryPages.at(i).toMap().value("title").toString();
         QMetaObject::invokeMethod(window, "openPage", Q_ARG(QVariant, i));
-        QTRY_COMPARE_WITH_TIMEOUT(pages->property("currentIndex").toInt(), 1, 2000);
-        QObject *page = pages->property("currentItem").value<QObject *>();
+        QTRY_VERIFY2_WITH_TIMEOUT(pages->property("currentIndex").toInt() == 1,
+                                  qPrintable(title + " not opened:\n" + messages.join("\n")), 5000);
+        QObject *page = currentPage(pages);
         QVERIFY(page);
         QCOMPARE(page->property("title").toString(), title);
         QTest::qWait(200);

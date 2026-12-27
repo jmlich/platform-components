@@ -10,9 +10,10 @@ foreach(file IN LISTS TEST_QML_FILES)
     file(CREATE_LINK "${file}" "${QML_TEST_DIR}/${name}" SYMBOLIC)
 endforeach()
 
-# components.js lists every component of the flavor, for tst_create.qml
+# components.js lists every component of the flavor, for tst_create.qml; helpers without PL are tested through them
 file(GLOB COMPONENT_FILES CONFIGURE_DEPENDS RELATIVE "${PLATFORM_COMPONENTS_SOURCE_DIR}/platform.${FLAVOR}"
-    "${PLATFORM_COMPONENTS_SOURCE_DIR}/platform.${FLAVOR}/*.qml")
+    "${PLATFORM_COMPONENTS_SOURCE_DIR}/platform.${FLAVOR}/*PL.qml"
+    "${PLATFORM_COMPONENTS_SOURCE_DIR}/platform.${FLAVOR}/TruncationModes.qml")
 list(SORT COMPONENT_FILES)
 list(TRANSFORM COMPONENT_FILES REPLACE "\\.qml$" "")
 list(JOIN COMPONENT_FILES "\",\n    \"" COMPONENT_NAMES)
@@ -27,4 +28,9 @@ add_executable(tst_gallery tst_gallery.cpp ${GALLERY_QRC})
 target_link_libraries(tst_gallery PRIVATE Qt${QT_MAJOR}::Quick Qt${QT_MAJOR}::Test)
 add_test(NAME gallery COMMAND tst_gallery)
 
-set_tests_properties(components gallery PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8")
+# Qt 6 runs offscreen; Qt 5 offscreen has no OpenGL for Lomiri, run ctest under xvfb-run there
+if(QT_MAJOR EQUAL 6)
+    set_tests_properties(components gallery PROPERTIES ENVIRONMENT "QT_QPA_PLATFORM=offscreen;LC_ALL=C.UTF-8")
+else()
+    set_tests_properties(components gallery PROPERTIES ENVIRONMENT "LC_ALL=C.UTF-8")
+endif()

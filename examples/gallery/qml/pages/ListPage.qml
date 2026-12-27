@@ -9,7 +9,7 @@ PageListPL {
 
     pageMenu: PageMenuPL {
         PageMenuItemPL {
-            iconName: styler.iconRefresh
+            iconSource: styler.iconRefresh
             text: "Add a row"
             onClicked: rows.append({ "name": "Row " + (rows.count + 1) })
         }
