@@ -57,16 +57,6 @@ QtObject {
     property real themeIconSizeSmall: units.gridUnit*2
 
     // used icons
-    property string iconBluetooth: "image://theme/bluetooth-active"
-    property string iconBattery: "image://theme/battery-good-symbolic"
-    property string iconSteps: "qrc:///qml/custom-icons/icon-m-steps2.png"
-    property string iconHeartrate: "qrc:///qml/custom-icons/icon-m-heartrate2.png"
-    property string iconDeviceScan: "image://theme/toolkit_input-search"
-
-
-    property string iconStravaLogin: "image://theme/user-admin"
-    property string iconUploadToStrava: "image://theme/share"
-    property string iconDownloadData: "image://theme/transfer-progress-download"
     property string iconAbout: "image://theme/info" //Qt.resolvedUrl("../../icons/help-about-symbolic.svg")
     property string iconBack: "image://theme/back" //Qt.resolvedUrl("../../icons/go-previous-symbolic.svg")
     property string iconBackward: "image://theme/back"
@@ -76,9 +66,7 @@ QtObject {
     property string iconDown: "image://theme/down" //Qt.resolvedUrl("../../icons/go-down-symbolic.svg")
     property string iconEdit: "image://theme/edit" //Qt.resolvedUrl("../../icons/document-edit-symbolic.svg")
     property string iconEditClear: "image://theme/edit-clear" //Qt.resolvedUrl("../../icons/edit-clear-symbolic.svg")
-    property string iconEmail: "image://theme/mail-read-symbolic"
     property string iconFavorite: "image://theme/bookmark-new-symbolic" // Qt.resolvedUrl("../icons/uuitk/bookmark-new-symbolic.svg")
-//    property string iconFavoriteSelected: Qt.resolvedUrl("../icons/uuitk/user-bookmarks-symbolic.svg")
     property string iconForward: "image://theme/next" //Qt.resolvedUrl("../../icons/go-next-symbolic.svg")
     property string iconMenu: "image://theme/navigation-menu" //Qt.resolvedUrl("../../icons/open-menu-symbolic.svg")
     property string iconPause: "image://theme/media-playback-pause" //Qt.resolvedUrl("../../icons/media-playback-pause-symbolic.svg")
@@ -92,23 +80,6 @@ QtObject {
     property string iconStop: "image://theme/media-playback-stop" //Qt.resolvedUrl("../../icons/media-playback-stop-symbolic.svg")
     property string iconUp: "image://theme/up"
     property string iconWebLink: "image://theme/stock_website" //Qt.resolvedUrl("../../icons/web-browser-symbolic.svg")
-    property string iconUpDown: "image://theme/sort-listitem" //Qt.resolvedUrl("../../icons/sort-listitem.svg")
-    property string iconContact: "image://theme/preferences-desktop-accounts-symbolic"    // "User Settings"
-    property string iconWatch: "image://theme/smartwatch-symbolic"                        // "Device settings"
-    property string iconLevels: "image://theme/settings"                                  // "Application settings"
-    property string iconAlarm: "image://theme/alarm"                                      // "Alarms"
-    property string iconNotifications: "image://theme/notification"
-    property string iconWeather: "image://theme/weather-app-symbolic"                     // "Weather"
-    property string iconStrava: "image://theme/transfer-progress"                         // "Strava"
-    property string iconDiagnostic: "image://theme/info"                                  // "Debug Info"
-    property string iconFavoriteSelected: "image://theme/bookmark"                        // "Donate"
-
-    property string activityIconPrefix: "qrc:///qml/activity-icons/"
-    property string customIconPrefix: "qrc:///qml/custom-icons/"
-    property string customIconSuffix: ".png"
-
-    property string iconLocation: "image://theme/location"
-    property string iconClock: "image://theme/clock"
 
     // item sizes
     property real themeItemSizeLarge: themeFontSizeLarge * 3
@@ -120,6 +91,9 @@ QtObject {
     property real themePaddingLarge: units.gridUnit*2
     property real themePaddingMedium: units.gridUnit*1
     property real themePaddingSmall: units.gridUnit*0.8
+
+    // notifications: the file name of the app icon, without .png
+    property string appIconName: Qt.application.name
 
     property real themePixelRatio: units.gridUnit / 8.0
 

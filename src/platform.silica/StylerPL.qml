@@ -79,27 +79,8 @@ QtObject {
 
     property string iconForward: "image://theme/icon-m-forward"
     property string iconBackward: "image://theme/icon-m-back"
-    property string iconContact: "image://theme/icon-m-contact"
-    property string iconWatch: "image://theme/icon-m-watch"
-    property string iconLevels: "image://theme/icon-m-levels"
-    property string iconAlarm: "image://theme/icon-m-alarm"
-    property string iconNotifications: "image://theme/icon-m-notifications"
-    property string iconWeather: "image://theme/icon-m-weather-d212-light"
-    property string iconDiagnostic: "image://theme/icon-m-diagnostic"
-    property string iconFavoriteSelected: "image://theme/icon-m-favorite-selected"
-    property string iconBattery: "image://theme/icon-m-battery"
-    property string iconBluetooth: "image://theme/icon-m-bluetooth-device"
-    property string iconSteps: "qrc:///qml/custom-icons/icon-m-steps.png"
-    property string iconHeartrate: "qrc:///qml/custom-icons/icon-m-heartrate.png"
     property string iconUp: "image://theme/icon-m-up"
     property string iconDown: "image://theme/icon-m-down"
-    property string iconUpDown: "qrc:///qml/custom-icons/icon-m-up-down.png"
-    property string iconClock: "image://theme/icon-m-clock"
-    property string iconLocation: "image://theme/icon-m-location"
-    property string iconStrava: "qrc:///qml/custom-icons/icon-strava.png"
-    property string activityIconPrefix: "qrc:///qml/activity-icons/"
-    property string customIconPrefix: "qrc:///qml/custom-icons/"
-    property string customIconSuffix: ".png"
 
     // item sizes
     property real themeItemSizeLarge: Theme.itemSizeLarge
