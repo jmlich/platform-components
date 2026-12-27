@@ -73,7 +73,7 @@ QtObject {
     property string iconShare: "emblem-shared-symbolic"
     property string iconStart: "media-playback-start-symbolic"
     property string iconStop: "media-playback-stop-symbolic"
-    property string iconWebLink: "web-browser-symbolic"
+    property string iconWebLink: "internet-web-browser-symbolic"
 
     property string iconForward: "go-next-symbolic"
     property string iconBackward: "go-previous-symbolic"

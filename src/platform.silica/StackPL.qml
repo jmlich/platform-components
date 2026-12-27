@@ -20,7 +20,7 @@ import QtQuick 2.0
 import Sailfish.Silica 1.0
 
 QtObject {
-    property int currentIndex: ps.depth - 1
+    property int currentIndex: ps ? ps.depth - 1 : 0
     property var ps: null
 
     function completeAnimation() {

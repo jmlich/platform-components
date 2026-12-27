@@ -76,7 +76,7 @@ QtObject {
     property string iconStart: "media-playback-start-symbolic"
     property string iconStop: "media-playback-stop-symbolic"
     property string iconUp: "go-up-symbolic"
-    property string iconWebLink: "web-browser-symbolic"
+    property string iconWebLink: "internet-web-browser-symbolic"
 
     // item sizes
     property real themeItemSizeLarge: themeFontSizeLarge * 3

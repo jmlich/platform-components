@@ -17,7 +17,6 @@
  */
 
 import QtQuick 2.0
-import ".."
 
 IconListItem {
     id: item

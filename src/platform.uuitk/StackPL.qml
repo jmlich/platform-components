@@ -22,7 +22,7 @@ import QtQuick.Controls 2.2
 QtObject {
     property var  attached
     property bool hasAttached: false
-    property int  currentIndex: ps.depth-1
+    property int  currentIndex: ps ? ps.depth-1 : 0
     property var  ps: null
 
     function completeAnimation() {

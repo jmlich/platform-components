@@ -24,7 +24,7 @@ Item {
 
     property var  attached
     property var  attachedTo
-    property int  currentIndex: ps.currentIndex
+    property int  currentIndex: ps ? ps.currentIndex : 0
     property var  currentItem: null
     property var  ps: null
 

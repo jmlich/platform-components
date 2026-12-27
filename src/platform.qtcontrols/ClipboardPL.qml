@@ -16,10 +16,19 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-import Clipboard 1.0
+import QtQuick 2.0
 
-Clipboard {
+// Qt Quick has no clipboard type: a hidden TextEdit copies the text
+Item {
+    visible: false
+
+    TextEdit {
+        id: edit
+    }
+
     function copy(t) {
-        text = t;
+        edit.text = t;
+        edit.selectAll();
+        edit.copy();
     }
 }

@@ -18,7 +18,6 @@
 
 import QtQuick 2.9
 import "."
-import ".."
 
 Column {
     id: section

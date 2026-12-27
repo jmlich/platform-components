@@ -40,7 +40,8 @@ DialogPL {
             inputMask:"0000-00-00;_"
             onTextChanged: {
                 var d = new Date(text)
-                if (!isNaN(d)) {
+                // the text follows selectedDate: set it back only for another day, or the binding loops
+                if (!isNaN(d) && text !== selectedDate.toISOString().split('T')[0]) {
                     selectedDate = d
                 }
             }

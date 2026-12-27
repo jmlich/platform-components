@@ -25,7 +25,7 @@ import "."
 Kirigami.GlobalDrawer {
     id: menu
 
-    property alias          banner: menu.bannerImageSource
+    property string         banner // Kirigami 6 has no banner image
     default property alias  content: menu.items
     property list<QtObject> items
     property var            pageMenu
