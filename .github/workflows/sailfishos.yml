@@ -15,7 +15,7 @@ jobs:
 
       - name: Build the gallery
         run: |
-          docker run --rm -v $PWD:/share coderus/sailfishos-platform-sdk:$OS_VERSION /bin/bash -c "
+          docker run --rm --privileged -v $PWD:/share coderus/sailfishos-platform-sdk:$OS_VERSION /bin/bash -c "
             set -e
             cp -r /share ~/platform-components
             cd ~/platform-components
