@@ -1,0 +1,1 @@
+../platform.generic/TruncationModes.qml
