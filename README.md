@@ -75,10 +75,11 @@ nemo-qml-plugin-dbus for `PopupPL`:
 xvfb-run -a dbus-run-session -- ctest --test-dir build --output-on-failure
 ```
 
-`.github/workflows/tests.yml` runs both on every push and pull request.
+`.github/workflows/tests.yml` runs both on every push and pull request; `sailfishos.yml` builds the Silica gallery.
 
 `GALLERY_SCREENSHOTS=DIR build/examples/gallery/platform-components-gallery` saves a picture of every page and quits.
-Silica builds only in its SDK.
+Silica builds only in its SDK: `sb2 -t TARGET cmake -S . -B build -DFLAVOR=silica -DBUILD_TESTING=OFF`. Its Qt 5.6
+has no Qt Quick Test headers, so the tests do not build there.
 
 ## License
 
