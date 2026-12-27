@@ -49,14 +49,15 @@ platform_components_qrc(PLATFORM_QRC ${FLAVOR} "qml/components")
 `StylerPL` has the theme values (fonts, colors, sizes) and the icons the components use. An app that needs another
 value adds it in its `Styler.qml`, or sets a different value there.
 
-On Ubuntu Touch, `PopupPL` sends notifications with `Qt.application.name`. Its icon is
+On Ubuntu Touch, `PopupPL` needs `Nemo.DBus` (nemo-qml-plugin-dbus), which the app ships. It sends notifications
+with `Qt.application.name`. Its icon is
 `share/icons/hicolor/172x172/apps/<styler.appIconName>.png`; set `appIconName` when the file has another name.
 
 ## Gallery and tests
 
 `examples/gallery` shows every component on one of its pages. The tests use it:
 
-- `tests/qml/tst_create.qml` creates every component of the flavor and fails on any warning (Qt 6.3 and later).
+- `tests/qml/tst_create.qml` creates every component of the flavor and fails on any warning.
 - `tests/qml/tst_controls.qml` checks the properties the apps use: combo box value, text field `enter`, switch,
   slider limits, list item `clicked`, clipboard, styler values.
 - `tests/tst_gallery.cpp` opens every page of the gallery and fails on any QML warning.
@@ -67,5 +68,18 @@ cmake --build build
 QT_QPA_PLATFORM=offscreen ctest --test-dir build --output-on-failure
 ```
 
+Ubuntu Touch (`-DFLAVOR=uuitk`, Qt 5.15 and Lomiri) needs a display and a session bus, and `Nemo.DBus` from
+nemo-qml-plugin-dbus for `PopupPL`:
+
+```bash
+xvfb-run -a dbus-run-session -- ctest --test-dir build --output-on-failure
+```
+
+`.github/workflows/tests.yml` runs both on every push and pull request.
+
 `GALLERY_SCREENSHOTS=DIR build/examples/gallery/platform-components-gallery` saves a picture of every page and quits.
-Silica and Ubuntu Touch build only in their SDK.
+Silica builds only in its SDK.
+
+## License
+
+GPL-3.0-or-later, as the files say in their headers; see `LICENSE`.

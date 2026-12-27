@@ -1,0 +1,79 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  kirigami:
+    name: Kirigami (Qt 6)
+    runs-on: ubuntu-latest
+    container: ubuntu:26.04
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            git ca-certificates cmake make g++ \
+            qt6-base-dev qt6-declarative-dev qt6-svg-plugins \
+            qml6-module-qtquick qml6-module-qtquick-controls qml6-module-qtquick-layouts \
+            qml6-module-qtquick-window qml6-module-qtquick-dialogs qml6-module-qtquick-templates \
+            qml6-module-qtqml qml6-module-qtqml-workerscript qml6-module-qtcore qml6-module-qttest \
+            qml6-module-org-kde-kirigami breeze-icon-theme
+
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          cmake -S . -B build -DFLAVOR=kirigami
+          cmake --build build -j $(nproc)
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  qt5:
+    name: ${{ matrix.flavor }} (Qt 5)
+    runs-on: ubuntu-latest
+    container: ubuntu:24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        flavor: [uuitk, qtcontrols]
+    steps:
+      - name: Install dependencies
+        run: |
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            git ca-certificates curl gnupg cmake make g++
+          # Lomiri UI Toolkit comes from the Ubuntu Touch 24.04 repository
+          curl -fsSL https://repo.ubports.com/keyring.gpg | gpg --dearmor -o /etc/apt/trusted.gpg.d/ubports.gpg
+          echo "deb http://repo.ubports.com 24.04-1.x main" > /etc/apt/sources.list.d/ubports.list
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
+            qtbase5-dev qtdeclarative5-dev qt5-qmake \
+            qml-module-qtquick2 qml-module-qtquick-controls2 qml-module-qtquick-layouts \
+            qml-module-qtquick-window2 qml-module-qtquick-dialogs qml-module-qt-labs-settings \
+            qml-module-qtgraphicaleffects qml-module-qttest qml-module-qtsysteminfo \
+            qml-module-lomiri-components qml-module-lomiri-content suru-icon-theme \
+            xvfb xauth dbus
+
+      # Ubuntu Touch PopupPL needs Nemo.DBus; the apps ship it the same way
+      - name: Build nemo-qml-plugin-dbus
+        if: matrix.flavor == 'uuitk'
+        run: |
+          git clone --depth 1 https://github.com/sailfishos/nemo-qml-plugin-dbus /tmp/nemo-qml-plugin-dbus
+          cd /tmp/nemo-qml-plugin-dbus
+          qmake CONFIG+=notests
+          make -j $(nproc)
+          make install
+
+      - uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          cmake -S . -B build -DFLAVOR=${{ matrix.flavor }}
+          cmake --build build -j $(nproc)
+
+      - name: Test
+        run: xvfb-run -a dbus-run-session -- ctest --test-dir build --output-on-failure
